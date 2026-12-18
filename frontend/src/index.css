@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #087a5b;
+  --color-primary-dark: #064e3b;
+  --color-primary-soft: #dceee6;
+  --color-bg: #f7f8f5;
+  --color-surface: #ffffff;
+  --color-ink: #17211d;
+  --color-ink-soft: #66736d;
+  --color-line: #e2e8e4;
+  --color-success: #159a6c;
+  --color-warning: #e5a83b;
+  --color-danger: #d9574f;
+  --color-info: #4b8fd8;
+  --color-ai: #8064d8;
+}
+
+:root {
+  --bg: #f7f8f5;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --ink: #17211d;
+  --ink-soft: #66736d;
+  --ink-faint: #97a19b;
+  --line: #e2e8e4;
+  --line-soft: #edf1ee;
+  --primary: #087a5b;
+  --primary-dark: #064e3b;
+  --primary-soft: #dceee6;
+  --success: #159a6c;
+  --warning: #e5a83b;
+  --danger: #d9574f;
+  --info: #4b8fd8;
+  --ai: #8064d8;
+  --shadow-sm: 0 1px 2px rgba(23, 33, 29, 0.04);
+  --shadow-md: 0 4px 16px rgba(23, 33, 29, 0.06);
+}
+
+html[data-theme="night"] {
+  --bg: #0d1512;
+  --surface: #141d19;
+  --surface-raised: #182620;
+  --ink: #eaf0ec;
+  --ink-soft: #93a49b;
+  --ink-faint: #5c6b62;
+  --line: #223029;
+  --line-soft: #1a2621;
+  --primary: #17a37a;
+  --primary-dark: #0d6b4f;
+  --primary-soft: #16302673;
+  --success: #22b083;
+  --warning: #eab255;
+  --danger: #e2716a;
+  --info: #63a2e6;
+  --ai: #9b83e8;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+* {
+  border-color: var(--line);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+::selection {
+  background: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-faint);
+}
+
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
